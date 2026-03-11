@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paróquia Digital - Mirabela</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f4f7f6; font-family: sans-serif; }
+        .church-header { background-color: #4a5d68; color: white; padding: 30px 20px; text-align: center; border-radius: 0 0 30px 30px; }
+        .card-form { border-radius: 20px; border: none; box-shadow: 0 10px 25px rgba(0,0,0,0.05); }
+        .btn-whatsapp { background-color: #25d366; color: white; border: none; font-weight: bold; }
+        .btn-whatsapp:hover { background-color: #128c7e; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="church-header mb-4">
+    <h1 class="h3">Paróquia de Mirabela</h1>
+    <p class="mb-0">Envie sua intenção para a Santa Missa</p>
+</div>
+
+<div class="container mb-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card card-form p-4">
+                <form id="formIntencao">
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Seu Nome</label>
+                        <input type="text" id="solicitante" class="form-control" placeholder="Quem está enviando?" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Tipo de Intenção</label>
+                        <select id="tipo" class="form-select" required>
+                            <option value="Ação de Graças">Ação de Graças</option>
+                            <option value="Sétimo Dia">Sétimo Dia</option>
+                            <option value="Saúde">Pela Saúde</option>
+                            <option value="Falecimento">Falecimento</option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Nome(s) para a Prece</label>
+                        <textarea id="nomes" class="form-control" rows="3" placeholder="Escreva os nomes aqui..." required></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label text-muted">Data da Missa</label>
+                        <input type="date" id="dataMissa" class="form-control" required>
+                    </div>
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="button" onclick="enviarWhatsApp()" class="btn btn-whatsapp btn-lg">
+                            Enviar via WhatsApp
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function enviarWhatsApp() {
+        // 1. Pegar os valores dos campos
+        const solicitante = document.getElementById('solicitante').value;
+        const tipo = document.getElementById('tipo').value;
+        const nomes = document.getElementById('nomes').value;
+        const data = document.getElementById('dataMissa').value;
+
+        // 2. Formatar a data para o padrão brasileiro (DD/MM/AAAA)
+        const dataFormatada = data.split('-').reverse().join('/');
+
+        // 3. Criar o número da paróquia (coloque o número real aqui)
+        const numeroTelefone = "5538999999999"; // Ex: 55 + DDD + Numero
+
+        // 4. Montar a mensagem (usando %0A para pular linha)
+        const mensagem = `*Nova Intenção de Missa*%0A%0A` +
+                         `*Solicitante:* ${solicitante}%0A` +
+                         `*Tipo:* ${tipo}%0A` +
+                         `*Intenção:* ${nomes}%0A` +
+                         `*Data da Missa:* ${dataFormatada}`;
+
+        // 5. Criar o link final e abrir
+        const link = `https://api.whatsapp.com/send?phone=${numeroTelefone}&text=${mensagem}`;
+        
+        window.open(link, '_blank');
+    }
+</script>
+
+</body>
+</html>
